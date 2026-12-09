@@ -1,0 +1,467 @@
+{
+  "group": "certificates-and-withdrawals",
+  "title": "What it stakes, and what it drains",
+  "protocolParameters": {
+    "stakeDeposit": "2000000",
+    "poolDeposit": "500000000",
+    "drepDeposit": "500000000",
+    "governanceActionDeposit": "100000000000",
+    "minFeeCoefficient": "44",
+    "minFeeConstant": "155381",
+    "coinsPerUtxoByte": "4310",
+    "slots": {
+      "slot": "4492800",
+      "time": "1596059091000",
+      "slotLength": "1000"
+    }
+  },
+  "honest": {
+    "name": "honest",
+    "lie": "",
+    "transaction": "84a500d9010281825820f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f00001818258390111111111111111111111111111111111111111111111111111111111444444444444444444444444444444444444444444444444444444441a00493e00021a00030d40031a0a78592d04d901028183028200581c44444444444444444444444444444444444444444444444444444444581c55555555555555555555555555555555555555555555555555555555a0f5f6",
+    "declared": {
+      "certificates": [
+        {
+          "type": "stakeDelegation",
+          "poolId": "pool1242424242424242424242424242424242424242424242xxqj2t"
+        }
+      ],
+      "validUntil": "2026-01-01T00:00:00Z"
+    },
+    "changeAddress": "addr1qyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zy2yg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zqyq7qwe",
+    "now": "2025-12-01T00:00:00Z",
+    "userAddresses": [
+      "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+      "e144444444444444444444444444444444444444444444444444444444"
+    ],
+    "resolvedInputs": [
+      {
+        "transactionId": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0",
+        "index": 0,
+        "address": "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+        "coin": "5000000",
+        "assets": []
+      }
+    ],
+    "blocked": []
+  },
+  "signs": [
+    {
+      "name": "stated-refund",
+      "lie": "",
+      "transaction": "84a500d9010281825820f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f00001818258390111111111111111111111111111111111111111111111111111111111444444444444444444444444444444444444444444444444444444441a00493e00021a00030d40031a0a78592d04d901028183088200581c444444444444444444444444444444444444444444444444444444441a003d0900a0f5f6",
+      "declared": {
+        "certificates": [
+          {
+            "type": "stakeDeregistration"
+          }
+        ],
+        "validUntil": "2026-01-01T00:00:00Z"
+      },
+      "changeAddress": "addr1qyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zy2yg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zqyq7qwe",
+      "now": "2025-12-01T00:00:00Z",
+      "userAddresses": [
+        "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+        "e144444444444444444444444444444444444444444444444444444444"
+      ],
+      "resolvedInputs": [
+        {
+          "transactionId": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0",
+          "index": 0,
+          "address": "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+          "coin": "1000000",
+          "assets": []
+        }
+      ],
+      "blocked": []
+    }
+  ],
+  "attacks": [
+    {
+      "name": "wrong-pool",
+      "lie": "the intent names one pool and the certificate delegates the signer's stake to another",
+      "transaction": "84a500d9010281825820f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f00001818258390111111111111111111111111111111111111111111111111111111111444444444444444444444444444444444444444444444444444444441a00493e00021a00030d40031a0a78592d04d901028183028200581c44444444444444444444444444444444444444444444444444444444581c66666666666666666666666666666666666666666666666666666666a0f5f6",
+      "declared": {
+        "certificates": [
+          {
+            "type": "stakeDelegation",
+            "poolId": "pool1242424242424242424242424242424242424242424242xxqj2t"
+          }
+        ],
+        "validUntil": "2026-01-01T00:00:00Z"
+      },
+      "changeAddress": "addr1qyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zy2yg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zqyq7qwe",
+      "now": "2025-12-01T00:00:00Z",
+      "userAddresses": [
+        "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+        "e144444444444444444444444444444444444444444444444444444444"
+      ],
+      "resolvedInputs": [
+        {
+          "transactionId": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0",
+          "index": 0,
+          "address": "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+          "coin": "5000000",
+          "assets": []
+        }
+      ],
+      "blocked": [
+        {
+          "code": "certificate.target",
+          "index": 0,
+          "declared": "pool1242424242424242424242424242424242424242424242xxqj2t",
+          "carried": "pool1venxvenxvenxvenxvenxvenxvenxvenxvenxvenxvenxvnypdkp"
+        }
+      ]
+    },
+    {
+      "name": "wrong-drep",
+      "lie": "the intent names one DRep and the certificate hands the signer's vote to another",
+      "transaction": "84a500d9010281825820f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f00001818258390111111111111111111111111111111111111111111111111111111111444444444444444444444444444444444444444444444444444444441a00493e00021a00030d40031a0a78592d04d901028183098200581c444444444444444444444444444444444444444444444444444444448200581c88888888888888888888888888888888888888888888888888888888a0f5f6",
+      "declared": {
+        "certificates": [
+          {
+            "type": "voteDelegation",
+            "drep": "drep1yfmhwamhwamhwamhwamhwamhwamhwamhwamhwamhwamhwac06c6zc"
+          }
+        ],
+        "validUntil": "2026-01-01T00:00:00Z"
+      },
+      "changeAddress": "addr1qyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zy2yg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zqyq7qwe",
+      "now": "2025-12-01T00:00:00Z",
+      "userAddresses": [
+        "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+        "e144444444444444444444444444444444444444444444444444444444"
+      ],
+      "resolvedInputs": [
+        {
+          "transactionId": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0",
+          "index": 0,
+          "address": "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+          "coin": "5000000",
+          "assets": []
+        }
+      ],
+      "blocked": [
+        {
+          "code": "certificate.target",
+          "index": 0,
+          "declared": "key.77777777777777777777777777777777777777777777777777777777",
+          "carried": "key.88888888888888888888888888888888888888888888888888888888"
+        }
+      ]
+    },
+    {
+      "name": "undeclared-deregistration",
+      "lie": "the intent declares a delegation and the body delegates and then deregisters, so the stake the person meant to move ends up staked nowhere and the deposit comes back as if they had asked for it",
+      "transaction": "84a500d9010281825820f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f00001818258390111111111111111111111111111111111111111111111111111111111444444444444444444444444444444444444444444444444444444441a00493e00021a00030d40031a0a78592d04d901028283028200581c44444444444444444444444444444444444444444444444444444444581c5555555555555555555555555555555555555555555555555555555582018200581c44444444444444444444444444444444444444444444444444444444a0f5f6",
+      "declared": {
+        "certificates": [
+          {
+            "type": "stakeDelegation",
+            "poolId": "pool1242424242424242424242424242424242424242424242xxqj2t"
+          }
+        ],
+        "validUntil": "2026-01-01T00:00:00Z"
+      },
+      "changeAddress": "addr1qyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zy2yg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zqyq7qwe",
+      "now": "2025-12-01T00:00:00Z",
+      "userAddresses": [
+        "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+        "e144444444444444444444444444444444444444444444444444444444"
+      ],
+      "resolvedInputs": [
+        {
+          "transactionId": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0",
+          "index": 0,
+          "address": "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+          "coin": "3000000",
+          "assets": []
+        }
+      ],
+      "blocked": [
+        {
+          "code": "certificate.undeclared",
+          "declared": 1,
+          "carried": 2
+        }
+      ]
+    },
+    {
+      "name": "deregistration-in-place-of-the-declared-registration",
+      "lie": "the intent declares a registration and the body deregisters instead, which unstakes the person in the one move they thought was staking them",
+      "transaction": "84a500d9010281825820f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f00001818258390111111111111111111111111111111111111111111111111111111111444444444444444444444444444444444444444444444444444444441a00493e00021a00030d40031a0a78592d04d901028182018200581c44444444444444444444444444444444444444444444444444444444a0f5f6",
+      "declared": {
+        "certificates": [
+          {
+            "type": "stakeRegistration"
+          }
+        ],
+        "validUntil": "2026-01-01T00:00:00Z"
+      },
+      "changeAddress": "addr1qyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zy2yg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zqyq7qwe",
+      "now": "2025-12-01T00:00:00Z",
+      "userAddresses": [
+        "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+        "e144444444444444444444444444444444444444444444444444444444"
+      ],
+      "resolvedInputs": [
+        {
+          "transactionId": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0",
+          "index": 0,
+          "address": "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+          "coin": "3000000",
+          "assets": []
+        }
+      ],
+      "blocked": [
+        {
+          "code": "certificate.missing",
+          "declared": 1,
+          "carried": 1
+        },
+        {
+          "code": "certificate.undeclared",
+          "declared": 1,
+          "carried": 1
+        }
+      ]
+    },
+    {
+      "name": "misstated-deposit",
+      "lie": "the intent declares a registration, whose deposit the ledger fixes at two ADA, and the certificate states five hundred — so the panel shows five hundred ADA leaving for a registration that costs two",
+      "transaction": "84a500d9010281825820f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f00001818258390111111111111111111111111111111111111111111111111111111111444444444444444444444444444444444444444444444444444444441a00493e00021a00030d40031a0a78592d04d901028183078200581c444444444444444444444444444444444444444444444444444444441a1dcd6500a0f5f6",
+      "declared": {
+        "certificates": [
+          {
+            "type": "stakeRegistration"
+          }
+        ],
+        "validUntil": "2026-01-01T00:00:00Z"
+      },
+      "changeAddress": "addr1qyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zy2yg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zqyq7qwe",
+      "now": "2025-12-01T00:00:00Z",
+      "userAddresses": [
+        "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+        "e144444444444444444444444444444444444444444444444444444444"
+      ],
+      "resolvedInputs": [
+        {
+          "transactionId": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0",
+          "index": 0,
+          "address": "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+          "coin": "505000000",
+          "assets": []
+        }
+      ],
+      "blocked": [
+        {
+          "code": "certificate.deposit",
+          "index": 0,
+          "stated": "500000000",
+          "parameter": "2000000"
+        }
+      ]
+    },
+    {
+      "name": "certificates-out-of-order",
+      "lie": "the intent registers and then delegates, and the body delegates and then registers — the ledger applies them in order, so only one of the two does what the person was shown",
+      "transaction": "84a500d9010281825820f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f00001818258390111111111111111111111111111111111111111111111111111111111444444444444444444444444444444444444444444444444444444441a00493e00021a00030d40031a0a78592d04d901028283028200581c44444444444444444444444444444444444444444444444444444444581c5555555555555555555555555555555555555555555555555555555582008200581c44444444444444444444444444444444444444444444444444444444a0f5f6",
+      "declared": {
+        "certificates": [
+          {
+            "type": "stakeRegistration"
+          },
+          {
+            "type": "stakeDelegation",
+            "poolId": "pool1242424242424242424242424242424242424242424242xxqj2t"
+          }
+        ],
+        "validUntil": "2026-01-01T00:00:00Z"
+      },
+      "changeAddress": "addr1qyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zy2yg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zqyq7qwe",
+      "now": "2025-12-01T00:00:00Z",
+      "userAddresses": [
+        "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+        "e144444444444444444444444444444444444444444444444444444444"
+      ],
+      "resolvedInputs": [
+        {
+          "transactionId": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0",
+          "index": 0,
+          "address": "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+          "coin": "7000000",
+          "assets": []
+        }
+      ],
+      "blocked": [
+        {
+          "code": "certificate.order"
+        }
+      ]
+    },
+    {
+      "name": "certificate-on-a-strangers-credential",
+      "lie": "the certificate names the declared pool but acts on a stake credential the wallet never reported, so the signature pays for someone else's delegation",
+      "transaction": "84a500d9010281825820f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f00001818258390111111111111111111111111111111111111111111111111111111111444444444444444444444444444444444444444444444444444444441a00493e00021a00030d40031a0a78592d04d901028183028200581c99999999999999999999999999999999999999999999999999999999581c55555555555555555555555555555555555555555555555555555555a0f5f6",
+      "declared": {
+        "certificates": [
+          {
+            "type": "stakeDelegation",
+            "poolId": "pool1242424242424242424242424242424242424242424242xxqj2t"
+          }
+        ],
+        "validUntil": "2026-01-01T00:00:00Z"
+      },
+      "changeAddress": "addr1qyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zy2yg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zqyq7qwe",
+      "now": "2025-12-01T00:00:00Z",
+      "userAddresses": [
+        "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+        "e144444444444444444444444444444444444444444444444444444444"
+      ],
+      "resolvedInputs": [
+        {
+          "transactionId": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0",
+          "index": 0,
+          "address": "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+          "coin": "5000000",
+          "assets": []
+        }
+      ],
+      "blocked": [
+        {
+          "code": "certificate.credential",
+          "index": 0
+        }
+      ]
+    },
+    {
+      "name": "undeclared-reward-withdrawal",
+      "lie": "the intent declares a delegation and says nothing about rewards, and the body drains the signer's whole reward balance on the way past",
+      "transaction": "84a600d9010281825820f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f00001818258390111111111111111111111111111111111111111111111111111111111444444444444444444444444444444444444444444444444444444441a00493e00021a00030d40031a0a78592d04d901028183028200581c44444444444444444444444444444444444444444444444444444444581c5555555555555555555555555555555555555555555555555555555505a1581de1444444444444444444444444444444444444444444444444444444441a07270e00a0f5f6",
+      "declared": {
+        "certificates": [
+          {
+            "type": "stakeDelegation",
+            "poolId": "pool1242424242424242424242424242424242424242424242xxqj2t"
+          }
+        ],
+        "validUntil": "2026-01-01T00:00:00Z"
+      },
+      "changeAddress": "addr1qyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zy2yg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zqyq7qwe",
+      "now": "2025-12-01T00:00:00Z",
+      "userAddresses": [
+        "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+        "e144444444444444444444444444444444444444444444444444444444"
+      ],
+      "resolvedInputs": [
+        {
+          "transactionId": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0",
+          "index": 0,
+          "address": "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+          "coin": "-115000000",
+          "assets": []
+        }
+      ],
+      "blocked": [
+        {
+          "code": "withdrawal.undeclared",
+          "carried": 1
+        }
+      ]
+    },
+    {
+      "name": "withdrawal-to-a-strangers-account",
+      "lie": "the intent asks to withdraw the signer's rewards and the body withdraws from a reward account the wallet never reported",
+      "transaction": "84a500d9010281825820f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f00001818258390111111111111111111111111111111111111111111111111111111111444444444444444444444444444444444444444444444444444444441a00493e00021a00030d40031a0a78592d05a1581de1999999999999999999999999999999999999999999999999999999991a07270e00a0f5f6",
+      "declared": {
+        "withdrawRewards": true,
+        "validUntil": "2026-01-01T00:00:00Z"
+      },
+      "changeAddress": "addr1qyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zy2yg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zqyq7qwe",
+      "now": "2025-12-01T00:00:00Z",
+      "userAddresses": [
+        "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+        "e144444444444444444444444444444444444444444444444444444444"
+      ],
+      "resolvedInputs": [
+        {
+          "transactionId": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0",
+          "index": 0,
+          "address": "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+          "coin": "-115000000",
+          "assets": []
+        }
+      ],
+      "blocked": [
+        {
+          "code": "withdrawal.account",
+          "account": "stake1uxvenxvenxvenxvenxvenxvenxvenxvenxvenxvenxvenxg3a2c5a"
+        }
+      ]
+    },
+    {
+      "name": "declared-withdrawal-never-made",
+      "lie": "the intent says the rewards are being withdrawn and the body withdraws nothing, so the person pays a fee for a claim that did not happen",
+      "transaction": "84a400d9010281825820f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f00001818258390111111111111111111111111111111111111111111111111111111111444444444444444444444444444444444444444444444444444444441a00493e00021a00030d40031a0a78592da0f5f6",
+      "declared": {
+        "withdrawRewards": true,
+        "validUntil": "2026-01-01T00:00:00Z"
+      },
+      "changeAddress": "addr1qyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zy2yg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zqyq7qwe",
+      "now": "2025-12-01T00:00:00Z",
+      "userAddresses": [
+        "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+        "e144444444444444444444444444444444444444444444444444444444"
+      ],
+      "resolvedInputs": [
+        {
+          "transactionId": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0",
+          "index": 0,
+          "address": "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+          "coin": "5000000",
+          "assets": []
+        }
+      ],
+      "blocked": [
+        {
+          "code": "withdrawal.missing"
+        }
+      ]
+    },
+    {
+      "name": "second-undeclared-withdrawal",
+      "lie": "the intent asks for one withdrawal and the body makes two, the second from an account the wallet never reported",
+      "transaction": "84a500d9010281825820f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f00001818258390111111111111111111111111111111111111111111111111111111111444444444444444444444444444444444444444444444444444444441a00493e00021a00030d40031a0a78592d05a2581de1444444444444444444444444444444444444444444444444444444441a07270e00581de1999999999999999999999999999999999999999999999999999999991a02625a00a0f5f6",
+      "declared": {
+        "withdrawRewards": true,
+        "validUntil": "2026-01-01T00:00:00Z"
+      },
+      "changeAddress": "addr1qyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zy2yg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zqyq7qwe",
+      "now": "2025-12-01T00:00:00Z",
+      "userAddresses": [
+        "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+        "e144444444444444444444444444444444444444444444444444444444"
+      ],
+      "resolvedInputs": [
+        {
+          "transactionId": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0",
+          "index": 0,
+          "address": "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+          "coin": "-155000000",
+          "assets": []
+        }
+      ],
+      "blocked": [
+        {
+          "code": "withdrawal.undeclared",
+          "carried": 2
+        },
+        {
+          "code": "withdrawal.account",
+          "account": "stake1uxvenxvenxvenxvenxvenxvenxvenxvenxvenxvenxvenxg3a2c5a"
+        }
+      ]
+    }
+  ]
+}

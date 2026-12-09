@@ -1,19 +1,16 @@
 /**
- * The attack examples, assembled into the terms the engine takes. Each case is
- * a real transaction: the body is encoded here, decoded by the package's own
- * decoder and derived by its own derivation, so what a case proves is a block
- * on the path a real signature would take.
+ * The attack examples' builders. Each case is a real, balanced transaction,
+ * encoded here and written out by `attack-cases.ts` as the JSON both
+ * verifiers decode and judge.
  */
 import { Either } from "effect"
 
 import type { Intent } from "@cardano-slips/core"
 
 import { encodeBech32 } from "../../src/bech32.js"
-import type { Comparison, Reason } from "../../src/compare.js"
+import type { Reason } from "../../src/compare.js"
 import { readInstant } from "../../src/declared.js"
-import { decodeTransaction } from "../../src/decode.js"
-import { deriveEffects } from "../../src/derive.js"
-import type { Derivation, ResolvedInput } from "../../src/derive.js"
+import type { ResolvedInput } from "../../src/derive.js"
 import { fromHex, toHex } from "./bytes.js"
 import * as cbor from "./cbor.js"
 import { mainnetParameters } from "./derivation.js"
@@ -91,6 +88,8 @@ export const bech32 = (address: Uint8Array): string => encodeBech32("addr", addr
 export const stakeKey = hashOf(0x44)
 export const signer = Uint8Array.from([0x01, ...hashOf(0x11), ...stakeKey])
 export const rewardAccount = Uint8Array.from([0xe1, ...stakeKey])
+/** What the signer's wallet reports as its own. */
+export const userAddresses: ReadonlyArray<Uint8Array> = [signer, rewardAccount]
 export const merchant = addressOf(0x22)
 export const attacker = addressOf(0x33)
 
@@ -109,7 +108,7 @@ const FEE = 200_000n
 export const DEADLINE = "2026-01-01T00:00:00Z"
 export const NOW = "2025-12-01T00:00:00Z"
 
-const instant = (text: string): bigint => {
+export const instant = (text: string): bigint => {
   const read = readInstant(text)
   if (Either.isLeft(read)) throw new Error(`${text} is not an instant: ${read.left.detail}`)
   return read.right
@@ -180,7 +179,7 @@ const locked = (carries: ReadonlyArray<Carried>): bigint =>
  * withdrawal hand back. A case that did not balance would not be a transaction
  * anyone could submit, and an example nobody can submit proves nothing.
  */
-const funding = ({ carries = [], mints = [], paid, withdraws = [] }: Slip): ResolvedInput => {
+export const funding = ({ carries = [], mints = [], paid, withdraws = [] }: Slip): ResolvedInput => {
   const held = new Map<string, Held>()
   const running = (asset: Held, by: bigint): void => {
     const key = `${asset.policyId}.${asset.assetName}`
@@ -244,28 +243,3 @@ export const cborOf = ({
       ...(mints.length === 0 ? [] : [[cbor.uint(9), multiAsset(mints, true)] as const])
     )
   )
-
-/** The four terms the derivation takes, read out of the bytes rather than asserted alongside them. */
-export const derivationOf = (slip: Slip): Derivation => {
-  const decoded = decodeTransaction(fromHex(cborOf(slip)))
-  if (Either.isLeft(decoded)) throw new Error(`the transaction was refused: ${decoded.left.message}`)
-  return {
-    transaction: decoded.right,
-    userAddresses: [signer, rewardAccount],
-    resolvedInputs: [funding(slip)],
-    protocolParameters: mainnetParameters
-  }
-}
-
-export const comparisonOf = (slip: Slip): Comparison => {
-  const effects = deriveEffects(derivationOf(slip))
-  if (Either.isLeft(effects)) throw new Error(`the derivation refused: ${effects.left.message}`)
-
-  return {
-    effects: effects.right,
-    declared: slip.declared,
-    changeAddress: bech32(signer),
-    now: instant(NOW),
-    protocolParameters: mainnetParameters
-  }
-}

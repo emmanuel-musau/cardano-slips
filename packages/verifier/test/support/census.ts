@@ -5,9 +5,9 @@
  * file is what stops a case being asserted in one place and missed in another.
  */
 import type { ReasonCode, Verdict } from "../../src/compare.js"
+import type { AttackCase, AttackFile } from "./attack-cases.js"
+import { attackFile, comparisonOf as comparisonOfAttack, parametersOf } from "./attack-cases.js"
 import { groups } from "./attack-groups.js"
-import type { Slip } from "./attacks.js"
-import { comparisonOf as comparisonOfSlip } from "./attacks.js"
 import { verdictOf } from "./verdict.js"
 import type { Case as TableCase } from "./verdicts.js"
 import { cases as tableCases, comparisonOf as comparisonOfCase } from "./verdicts.js"
@@ -38,13 +38,13 @@ const readingOf = (verdict: Verdict): { actual: Expectation; reasons: ReadonlyAr
     ? { actual: "sign", reasons: [] }
     : { actual: "block", reasons: [...new Set(verdict.reasons.map((reason) => reason.code))].sort() }
 
-const fromSlip = (group: string, name: string, expected: Expectation, lie: string, slip: Slip): Outcome => ({
-  name,
-  group,
+const fromAttackCase = (file: AttackFile, expected: Expectation, entry: AttackCase): Outcome => ({
+  name: entry.name,
+  group: file.group,
   kind: "transaction",
   expected,
-  lie,
-  ...readingOf(verdictOf(comparisonOfSlip(slip), `${group}/${name}`))
+  lie: entry.lie,
+  ...readingOf(verdictOf(comparisonOfAttack(entry, parametersOf(file)), `${file.group}/${entry.name}`))
 })
 
 const fromTable = (entry: TableCase): Outcome => ({
@@ -57,10 +57,12 @@ const fromTable = (entry: TableCase): Outcome => ({
 })
 
 export const outcomes: ReadonlyArray<Outcome> = [
-  ...groups.flatMap(({ attacks, honest, name }) => [
-    fromSlip(name, "honest", "sign", "", honest),
-    ...attacks.map((attack) => fromSlip(name, attack.name, "block", attack.lie, attack))
-  ]),
+  ...groups
+    .map(({ name }) => attackFile(name))
+    .flatMap((file) => [
+      fromAttackCase(file, "sign", file.honest),
+      ...file.attacks.map((attack) => fromAttackCase(file, "block", attack))
+    ]),
   ...tableCases.map(fromTable)
 ]
 
