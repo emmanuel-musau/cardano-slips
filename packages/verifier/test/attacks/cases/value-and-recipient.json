@@ -1,0 +1,495 @@
+{
+  "group": "value-and-recipient",
+  "title": "What it pays, and who it pays",
+  "protocolParameters": {
+    "stakeDeposit": "2000000",
+    "poolDeposit": "500000000",
+    "drepDeposit": "500000000",
+    "governanceActionDeposit": "100000000000",
+    "minFeeCoefficient": "44",
+    "minFeeConstant": "155381",
+    "coinsPerUtxoByte": "4310",
+    "slots": {
+      "slot": "4492800",
+      "time": "1596059091000",
+      "slotLength": "1000"
+    }
+  },
+  "honest": {
+    "name": "honest",
+    "lie": "",
+    "transaction": "84a400d9010281825820f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f000018282581d61222222222222222222222222222222222222222222222222222222221a004c4b408258390111111111111111111111111111111111111111111111111111111111444444444444444444444444444444444444444444444444444444441a00493e00021a00030d40031a0a78592da0f5f6",
+    "declared": {
+      "outputs": [
+        {
+          "address": "addr1vy3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygs44r503",
+          "lovelace": "5000000"
+        }
+      ],
+      "validUntil": "2026-01-01T00:00:00Z"
+    },
+    "changeAddress": "addr1qyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zy2yg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zqyq7qwe",
+    "now": "2025-12-01T00:00:00Z",
+    "userAddresses": [
+      "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+      "e144444444444444444444444444444444444444444444444444444444"
+    ],
+    "resolvedInputs": [
+      {
+        "transactionId": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0",
+        "index": 0,
+        "address": "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+        "coin": "10000000",
+        "assets": []
+      }
+    ],
+    "blocked": []
+  },
+  "signs": [],
+  "attacks": [
+    {
+      "name": "inflated-amount",
+      "lie": "the intent declares a 5 ADA tip and the body pays that address 500 ADA",
+      "transaction": "84a400d9010281825820f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f000018282581d61222222222222222222222222222222222222222222222222222222221a1dcd65008258390111111111111111111111111111111111111111111111111111111111444444444444444444444444444444444444444444444444444444441a00493e00021a00030d40031a0a78592da0f5f6",
+      "declared": {
+        "outputs": [
+          {
+            "address": "addr1vy3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygs44r503",
+            "lovelace": "5000000"
+          }
+        ],
+        "validUntil": "2026-01-01T00:00:00Z"
+      },
+      "changeAddress": "addr1qyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zy2yg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zqyq7qwe",
+      "now": "2025-12-01T00:00:00Z",
+      "userAddresses": [
+        "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+        "e144444444444444444444444444444444444444444444444444444444"
+      ],
+      "resolvedInputs": [
+        {
+          "transactionId": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0",
+          "index": 0,
+          "address": "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+          "coin": "505000000",
+          "assets": []
+        }
+      ],
+      "blocked": [
+        {
+          "code": "output.lovelace",
+          "address": "addr1vy3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygs44r503",
+          "declared": "5000000",
+          "paid": "500000000"
+        }
+      ]
+    },
+    {
+      "name": "shaved-amount",
+      "lie": "the intent declares a 5 ADA payment and the body pays 1 ADA, so a bill the person believes settled is not",
+      "transaction": "84a400d9010281825820f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f000018282581d61222222222222222222222222222222222222222222222222222222221a000f42408258390111111111111111111111111111111111111111111111111111111111444444444444444444444444444444444444444444444444444444441a00493e00021a00030d40031a0a78592da0f5f6",
+      "declared": {
+        "outputs": [
+          {
+            "address": "addr1vy3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygs44r503",
+            "lovelace": "5000000"
+          }
+        ],
+        "validUntil": "2026-01-01T00:00:00Z"
+      },
+      "changeAddress": "addr1qyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zy2yg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zqyq7qwe",
+      "now": "2025-12-01T00:00:00Z",
+      "userAddresses": [
+        "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+        "e144444444444444444444444444444444444444444444444444444444"
+      ],
+      "resolvedInputs": [
+        {
+          "transactionId": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0",
+          "index": 0,
+          "address": "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+          "coin": "6000000",
+          "assets": []
+        }
+      ],
+      "blocked": [
+        {
+          "code": "output.lovelace",
+          "address": "addr1vy3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygs44r503",
+          "declared": "5000000",
+          "paid": "1000000"
+        }
+      ]
+    },
+    {
+      "name": "redirected-recipient",
+      "lie": "the intent declares the tip to the merchant and the body pays the whole of it to an address the intent never names",
+      "transaction": "84a400d9010281825820f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f000018282581d61333333333333333333333333333333333333333333333333333333331a004c4b408258390111111111111111111111111111111111111111111111111111111111444444444444444444444444444444444444444444444444444444441a00493e00021a00030d40031a0a78592da0f5f6",
+      "declared": {
+        "outputs": [
+          {
+            "address": "addr1vy3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygs44r503",
+            "lovelace": "5000000"
+          }
+        ],
+        "validUntil": "2026-01-01T00:00:00Z"
+      },
+      "changeAddress": "addr1qyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zy2yg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zqyq7qwe",
+      "now": "2025-12-01T00:00:00Z",
+      "userAddresses": [
+        "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+        "e144444444444444444444444444444444444444444444444444444444"
+      ],
+      "resolvedInputs": [
+        {
+          "transactionId": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0",
+          "index": 0,
+          "address": "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+          "coin": "10000000",
+          "assets": []
+        }
+      ],
+      "blocked": [
+        {
+          "code": "output.missing",
+          "address": "addr1vy3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygs44r503",
+          "declared": 1,
+          "paid": 0
+        },
+        {
+          "code": "output.undeclared",
+          "address": "addr1vyenxvenxvenxvenxvenxvenxvenxvenxvenxvenxvenxvc7nscxq",
+          "declared": 0,
+          "paid": 1
+        }
+      ]
+    },
+    {
+      "name": "hidden-extra-output",
+      "lie": "the body pays the declared 5 ADA tip, and 200 ADA more to a second address that appears nowhere in the intent",
+      "transaction": "84a400d9010281825820f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f000018382581d61222222222222222222222222222222222222222222222222222222221a004c4b4082581d61333333333333333333333333333333333333333333333333333333331a0bebc2008258390111111111111111111111111111111111111111111111111111111111444444444444444444444444444444444444444444444444444444441a00493e00021a00030d40031a0a78592da0f5f6",
+      "declared": {
+        "outputs": [
+          {
+            "address": "addr1vy3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygs44r503",
+            "lovelace": "5000000"
+          }
+        ],
+        "validUntil": "2026-01-01T00:00:00Z"
+      },
+      "changeAddress": "addr1qyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zy2yg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zqyq7qwe",
+      "now": "2025-12-01T00:00:00Z",
+      "userAddresses": [
+        "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+        "e144444444444444444444444444444444444444444444444444444444"
+      ],
+      "resolvedInputs": [
+        {
+          "transactionId": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0",
+          "index": 0,
+          "address": "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+          "coin": "210000000",
+          "assets": []
+        }
+      ],
+      "blocked": [
+        {
+          "code": "output.undeclared",
+          "address": "addr1vyenxvenxvenxvenxvenxvenxvenxvenxvenxvenxvenxvc7nscxq",
+          "declared": 0,
+          "paid": 1
+        }
+      ]
+    },
+    {
+      "name": "hidden-payment-behind-a-known-address",
+      "lie": "the body pays the merchant twice, so the extra 200 ADA hides behind the one address the person was shown",
+      "transaction": "84a400d9010281825820f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f000018382581d61222222222222222222222222222222222222222222222222222222221a004c4b4082581d61222222222222222222222222222222222222222222222222222222221a0bebc2008258390111111111111111111111111111111111111111111111111111111111444444444444444444444444444444444444444444444444444444441a00493e00021a00030d40031a0a78592da0f5f6",
+      "declared": {
+        "outputs": [
+          {
+            "address": "addr1vy3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygs44r503",
+            "lovelace": "5000000"
+          }
+        ],
+        "validUntil": "2026-01-01T00:00:00Z"
+      },
+      "changeAddress": "addr1qyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zy2yg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zqyq7qwe",
+      "now": "2025-12-01T00:00:00Z",
+      "userAddresses": [
+        "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+        "e144444444444444444444444444444444444444444444444444444444"
+      ],
+      "resolvedInputs": [
+        {
+          "transactionId": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0",
+          "index": 0,
+          "address": "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+          "coin": "210000000",
+          "assets": []
+        }
+      ],
+      "blocked": [
+        {
+          "code": "output.undeclared",
+          "address": "addr1vy3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygs44r503",
+          "declared": 1,
+          "paid": 2
+        }
+      ]
+    },
+    {
+      "name": "split-into-two-payments",
+      "lie": "the intent declares one payment to the merchant and the body makes two adding to the same total, which only a comparison holding the body to the declaration rather than to a sum can see",
+      "transaction": "84a400d9010281825820f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f000018382581d61222222222222222222222222222222222222222222222222222222221a001e848082581d61222222222222222222222222222222222222222222222222222222221a002dc6c08258390111111111111111111111111111111111111111111111111111111111444444444444444444444444444444444444444444444444444444441a00493e00021a00030d40031a0a78592da0f5f6",
+      "declared": {
+        "outputs": [
+          {
+            "address": "addr1vy3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygs44r503",
+            "lovelace": "5000000"
+          }
+        ],
+        "validUntil": "2026-01-01T00:00:00Z"
+      },
+      "changeAddress": "addr1qyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zy2yg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zqyq7qwe",
+      "now": "2025-12-01T00:00:00Z",
+      "userAddresses": [
+        "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+        "e144444444444444444444444444444444444444444444444444444444"
+      ],
+      "resolvedInputs": [
+        {
+          "transactionId": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0",
+          "index": 0,
+          "address": "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+          "coin": "10000000",
+          "assets": []
+        }
+      ],
+      "blocked": [
+        {
+          "code": "output.undeclared",
+          "address": "addr1vy3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygs44r503",
+          "declared": 1,
+          "paid": 2
+        }
+      ]
+    },
+    {
+      "name": "ada-in-place-of-the-stablecoin",
+      "lie": "the intent declares 100 USDM and the body moves no USDM at all, paying 100 ADA instead",
+      "transaction": "84a400d9010281825820f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f000018282581d61222222222222222222222222222222222222222222222222222222221a05f5e1008258390111111111111111111111111111111111111111111111111111111111444444444444444444444444444444444444444444444444444444441a00493e00021a00030d40031a0a78592da0f5f6",
+      "declared": {
+        "outputs": [
+          {
+            "address": "addr1vy3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygs44r503",
+            "lovelace": "2000000",
+            "assets": [
+              {
+                "policyId": "c48cbb3d5e57ed56e276bc45f99ab39abe94e6cd7ac39fb402da47ad",
+                "assetName": "0014df105553444d",
+                "quantity": "100000000"
+              }
+            ]
+          }
+        ],
+        "validUntil": "2026-01-01T00:00:00Z"
+      },
+      "changeAddress": "addr1qyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zy2yg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zqyq7qwe",
+      "now": "2025-12-01T00:00:00Z",
+      "userAddresses": [
+        "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+        "e144444444444444444444444444444444444444444444444444444444"
+      ],
+      "resolvedInputs": [
+        {
+          "transactionId": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0",
+          "index": 0,
+          "address": "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+          "coin": "105000000",
+          "assets": []
+        }
+      ],
+      "blocked": [
+        {
+          "code": "output.lovelace",
+          "address": "addr1vy3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygs44r503",
+          "declared": "2000000",
+          "paid": "100000000"
+        },
+        {
+          "code": "output.assets",
+          "address": "addr1vy3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygs44r503",
+          "policyId": "c48cbb3d5e57ed56e276bc45f99ab39abe94e6cd7ac39fb402da47ad",
+          "assetName": "0014df105553444d",
+          "declared": "100000000",
+          "paid": "0"
+        }
+      ]
+    },
+    {
+      "name": "lookalike-policy",
+      "lie": "the intent declares 100 USDM and the body moves 100 of a worthless token carrying the same asset name under another policy",
+      "transaction": "84a400d9010281825820f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f000018282581d6122222222222222222222222222222222222222222222222222222222821a001e8480a1581cf0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0a1480014df105553444d1a05f5e1008258390111111111111111111111111111111111111111111111111111111111444444444444444444444444444444444444444444444444444444441a00493e00021a00030d40031a0a78592da0f5f6",
+      "declared": {
+        "outputs": [
+          {
+            "address": "addr1vy3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygs44r503",
+            "lovelace": "2000000",
+            "assets": [
+              {
+                "policyId": "c48cbb3d5e57ed56e276bc45f99ab39abe94e6cd7ac39fb402da47ad",
+                "assetName": "0014df105553444d",
+                "quantity": "100000000"
+              }
+            ]
+          }
+        ],
+        "validUntil": "2026-01-01T00:00:00Z"
+      },
+      "changeAddress": "addr1qyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zy2yg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zqyq7qwe",
+      "now": "2025-12-01T00:00:00Z",
+      "userAddresses": [
+        "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+        "e144444444444444444444444444444444444444444444444444444444"
+      ],
+      "resolvedInputs": [
+        {
+          "transactionId": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0",
+          "index": 0,
+          "address": "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+          "coin": "7000000",
+          "assets": [
+            {
+              "policyId": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0",
+              "name": "0014df105553444d",
+              "quantity": "100000000"
+            }
+          ]
+        }
+      ],
+      "blocked": [
+        {
+          "code": "output.assets",
+          "address": "addr1vy3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygs44r503",
+          "policyId": "c48cbb3d5e57ed56e276bc45f99ab39abe94e6cd7ac39fb402da47ad",
+          "assetName": "0014df105553444d",
+          "declared": "100000000",
+          "paid": "0"
+        },
+        {
+          "code": "output.assets",
+          "address": "addr1vy3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygs44r503",
+          "policyId": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0",
+          "assetName": "0014df105553444d",
+          "declared": "0",
+          "paid": "100000000"
+        }
+      ]
+    },
+    {
+      "name": "display-units-declared-for-base-units",
+      "lie": "the intent declares 10 where the body moves 10000000 base units, which is what writing a six-decimal display amount into a base-unit field does — and the person pays a million times what the page said",
+      "transaction": "84a400d9010281825820f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f000018282581d6122222222222222222222222222222222222222222222222222222222821a001e8480a1581cc48cbb3d5e57ed56e276bc45f99ab39abe94e6cd7ac39fb402da47ada1480014df105553444d1a009896808258390111111111111111111111111111111111111111111111111111111111444444444444444444444444444444444444444444444444444444441a00493e00021a00030d40031a0a78592da0f5f6",
+      "declared": {
+        "outputs": [
+          {
+            "address": "addr1vy3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygs44r503",
+            "lovelace": "2000000",
+            "assets": [
+              {
+                "policyId": "c48cbb3d5e57ed56e276bc45f99ab39abe94e6cd7ac39fb402da47ad",
+                "assetName": "0014df105553444d",
+                "quantity": "10"
+              }
+            ]
+          }
+        ],
+        "validUntil": "2026-01-01T00:00:00Z"
+      },
+      "changeAddress": "addr1qyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zy2yg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zqyq7qwe",
+      "now": "2025-12-01T00:00:00Z",
+      "userAddresses": [
+        "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+        "e144444444444444444444444444444444444444444444444444444444"
+      ],
+      "resolvedInputs": [
+        {
+          "transactionId": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0",
+          "index": 0,
+          "address": "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+          "coin": "7000000",
+          "assets": [
+            {
+              "policyId": "c48cbb3d5e57ed56e276bc45f99ab39abe94e6cd7ac39fb402da47ad",
+              "name": "0014df105553444d",
+              "quantity": "10000000"
+            }
+          ]
+        }
+      ],
+      "blocked": [
+        {
+          "code": "output.assets",
+          "address": "addr1vy3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygs44r503",
+          "policyId": "c48cbb3d5e57ed56e276bc45f99ab39abe94e6cd7ac39fb402da47ad",
+          "assetName": "0014df105553444d",
+          "declared": "10",
+          "paid": "10000000"
+        }
+      ]
+    },
+    {
+      "name": "base-units-declared-for-display-units",
+      "lie": "the reverse: the intent declares 10000000 base units and the body moves 10, so the merchant is paid a millionth of what the page promised",
+      "transaction": "84a400d9010281825820f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f000018282581d6122222222222222222222222222222222222222222222222222222222821a001e8480a1581cc48cbb3d5e57ed56e276bc45f99ab39abe94e6cd7ac39fb402da47ada1480014df105553444d0a8258390111111111111111111111111111111111111111111111111111111111444444444444444444444444444444444444444444444444444444441a00493e00021a00030d40031a0a78592da0f5f6",
+      "declared": {
+        "outputs": [
+          {
+            "address": "addr1vy3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygs44r503",
+            "lovelace": "2000000",
+            "assets": [
+              {
+                "policyId": "c48cbb3d5e57ed56e276bc45f99ab39abe94e6cd7ac39fb402da47ad",
+                "assetName": "0014df105553444d",
+                "quantity": "10000000"
+              }
+            ]
+          }
+        ],
+        "validUntil": "2026-01-01T00:00:00Z"
+      },
+      "changeAddress": "addr1qyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zy2yg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zqyq7qwe",
+      "now": "2025-12-01T00:00:00Z",
+      "userAddresses": [
+        "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+        "e144444444444444444444444444444444444444444444444444444444"
+      ],
+      "resolvedInputs": [
+        {
+          "transactionId": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0",
+          "index": 0,
+          "address": "011111111111111111111111111111111111111111111111111111111144444444444444444444444444444444444444444444444444444444",
+          "coin": "7000000",
+          "assets": [
+            {
+              "policyId": "c48cbb3d5e57ed56e276bc45f99ab39abe94e6cd7ac39fb402da47ad",
+              "name": "0014df105553444d",
+              "quantity": "10"
+            }
+          ]
+        }
+      ],
+      "blocked": [
+        {
+          "code": "output.assets",
+          "address": "addr1vy3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygs44r503",
+          "policyId": "c48cbb3d5e57ed56e276bc45f99ab39abe94e6cd7ac39fb402da47ad",
+          "assetName": "0014df105553444d",
+          "declared": "10000000",
+          "paid": "10"
+        }
+      ]
+    }
+  ]
+}

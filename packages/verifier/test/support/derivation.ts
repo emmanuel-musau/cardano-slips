@@ -38,8 +38,10 @@ const grouped = (input: ResolvedFixtureInput): MultiAsset => {
   return [...byPolicy].map(([policyId, assets]) => ({ policyId: fromHex(policyId), assets }))
 }
 
-export const resolvedInputs = (fixture: Fixture): ReadonlyArray<ResolvedInput> =>
-  fixture.resolved.map((input) => ({
+export const resolvedInputs = (fixture: Fixture): ReadonlyArray<ResolvedInput> => inputsFrom(fixture.resolved)
+
+export const inputsFrom = (resolved: ReadonlyArray<ResolvedFixtureInput>): ReadonlyArray<ResolvedInput> =>
+  resolved.map((input) => ({
     input: { transactionId: fromHex(input.transactionId), index: BigInt(input.index) },
     address: fromHex(input.address),
     value: { coin: BigInt(input.coin), assets: grouped(input) }

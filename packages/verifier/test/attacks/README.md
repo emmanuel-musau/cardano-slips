@@ -41,6 +41,14 @@ the verifier's own decoder and run through its own derivation, so a block here
 is a block on the same path a real signature takes. Nothing in that path is
 mocked.
 
+Each group is also written out as data, in `cases/<group>.json`: every case's
+transaction as hex CBOR, its declared intent, change address and clock, the
+user's addresses, the input it spends, the protocol parameters, and the reasons
+it must be blocked with, every integer a decimal string. The tests and the
+report judge those files, not the TypeScript objects, so any other verifier can
+be held to exactly the same cases by reading them. `cases.test.ts` fails when a
+committed file differs from what the builders write.
+
 Every file has one `honest` transaction that signs, and every case in the file
 is one edit away from it. That is what makes each block point at the lie: the
 honest transaction shows the gate does not just block everything.
@@ -114,10 +122,13 @@ welcome as a normal pull request:
 2. Add the case to that file's `attacks` list, one edit away from `honest`.
    Write `lie` as the person reading the card would put it, and list every
    reason in `blocked`.
-3. Run `pnpm vitest run test/attacks` from `packages/verifier`. The new case
-   has to be blocked for exactly the reasons you listed, and has to balance.
+3. From `packages/verifier`, rewrite the JSON with
+   `pnpm vitest run test/attacks/cases.test.ts -u`, then run
+   `pnpm vitest run test/attacks`. The new case has to be blocked for exactly
+   the reasons you listed, and has to balance.
 4. Regenerate the report from the repository root with
-   `pnpm attack-examples -u`, and commit `REPORT.md` with the case.
+   `pnpm attack-examples -u`, and commit `REPORT.md` and the JSON with the
+   case.
 5. Add a changeset for `@cardano-slips/verifier` (an empty one is fine when
    nothing under `src/` changed), as [CONTRIBUTING.md](../../../../CONTRIBUTING.md)
    describes.
